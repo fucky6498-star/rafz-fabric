@@ -37,10 +37,19 @@ jobs:
           fi
           ls -la
 
+      - name: Force Gradle 8.11.1
+        run: |
+          if [ -f gradle/wrapper/gradle-wrapper.properties ]; then
+            sed -i 's/gradle-8\.10\.2-bin\.zip/gradle-8.11.1-bin.zip/g' gradle/wrapper/gradle-wrapper.properties
+            cat gradle/wrapper/gradle-wrapper.properties
+          fi
+
       - name: Fix gradlew
         run: |
-          chmod +x gradlew
-          sed -i 's/\r$//' gradlew
+          if [ -f gradlew ]; then
+            chmod +x gradlew
+            sed -i 's/\r$//' gradlew
+          fi
 
       - name: Build
         run: ./gradlew build --no-daemon
