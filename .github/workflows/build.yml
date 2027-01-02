@@ -67,12 +67,6 @@ jobs:
             exit 1
           fi
 
-      - name: Patch EspRenderer
-        run: |
-          F=src/main/java/com/rafz/client/render/EspRenderer.java
-          sed -i 's/client\.world\.getTopY()/client.world.getTopYInclusive()/' "$F"
-          grep -n "getTopY" "$F"
-
       - name: Build
         run: ./gradlew build --no-daemon
 
